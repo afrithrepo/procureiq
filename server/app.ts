@@ -468,5 +468,29 @@ export function createApiApp(): Express {
     res.status(404).json({ error: 'API route not found.' });
   });
 
+  // Ensure middleware/body-parser errors (malformed JSON, payload too large) return clean JSON instead of HTML stack traces
+  app.use(
+    (
+      err: Error & { status?: number; statusCode?: number; type?: string },
+      _req: express.Request,
+      res: express.Response,
+      next: express.NextFunction
+    ) => {
+      if (res.headersSent) {
+        return next(err);
+      }
+      const status = err.statusCode ?? err.status ?? 500;
+      if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Malformed JSON request body.' });
+      }
+      if (err.type === 'entity.too.large') {
+        return res.status(413).json({ error: 'Request payload is too large.' });
+      }
+      return res.status(status >= 400 && status < 600 ? status : 500).json({
+        error: status < 500 ? err.message : 'Internal server error.',
+      });
+    }
+  );
+
   return app;
 }

@@ -12,12 +12,12 @@ Configure the following secret on whichever hosting platform you use (never pref
 
 ## Option 1: Vercel
 
-Config files included: `vercel.json`, `server/vercel.ts`, and the bundled `api/index.mjs` serverless handler.
+Config files included: `vercel.json`, `server/vercel.ts`, and the bundled `api/index.js` serverless handler.
 
 1. Push this repository to GitHub (via the AI Studio GitHub panel).
 2. Import the repository in Vercel.
 3. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
-4. Deploy. Vercel runs `npm run build` (which rebuilds both `dist/` and `api/index.mjs`), and routes `/api/*` to `api/index.mjs` (60s max duration).
+4. Deploy. Vercel runs `npm run build` (which rebuilds both `dist/` and `api/index.js`), and routes `/api/*` to `api/index.js` (60s max duration via `export const config`).
 
 > **Upload size note:** Vercel serverless functions enforce a 4.5 MB request body cap. For large PDFs/scans (5–15 MB), use Docker / Cloud Run, Render, or Railway below.
 
