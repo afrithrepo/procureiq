@@ -12,12 +12,12 @@ Configure the following secret on whichever hosting platform you use (never pref
 
 ## Option 1: Vercel
 
-Config files included: `vercel.json`, `server/vercel.ts`, and the bundled `api/index.js` serverless handler.
+Config files included: `vercel.json`, `api/_app.js` (bundled from `server/app.ts` during `npm run build`), and explicit route handlers under `api/` (`health.js`, `copilot/chat.js`, `documents/extract.js`, `reconciliation/explain.js`, `quotations/evaluate.js`, `communications/draft.js`).
 
 1. Push this repository to GitHub (via the AI Studio GitHub panel).
-2. Import the repository in Vercel.
+2. Import the repository in Vercel with **Framework Preset: Vite**, **Build Command: `npm run build`**, and **Output Directory: `dist`**.
 3. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
-4. Deploy. Vercel runs `npm run build` (which rebuilds both `dist/` and `api/index.js`), and routes `/api/*` to `api/index.js` (60s max duration via `export const config`).
+4. Deploy. Verify `https://<your-domain>/api/health` returns `{ "ok": true, "geminiConfigured": true }`.
 
 > **Upload size note:** Vercel serverless functions enforce a 4.5 MB request body cap. For large PDFs/scans (5–15 MB), use Docker / Cloud Run, Render, or Railway below.
 
