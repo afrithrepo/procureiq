@@ -1,0 +1,6 @@
+{
+  "name": "ProcureIQ",
+  "description": "AI-powered procurement intelligence platform for document processing, three-way matching, vendor quotation evaluation, exception management, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
