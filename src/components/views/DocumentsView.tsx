@@ -19,6 +19,7 @@ import type {
   ProcurementDocument,
 } from '../../types/procurement.ts';
 import { addMoney, calcLineNet, formatCurrency, mulMoney, roundMoney } from '../../lib/money.ts';
+import { parseApiResponse } from '../../lib/api.ts';
 import { DOC_TYPE_LABELS, DataSourceText } from '../shared/StatusText.tsx';
 
 interface DocumentsViewProps {
@@ -98,10 +99,8 @@ export function DocumentsView({
       });
       setProgress(82);
 
-      const payload = await response.json();
-      if (!response.ok) {
-        throw new Error(payload.error || `Document extraction failed (${response.status}).`);
-      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const payload = await parseApiResponse<any>(response);
 
       const ext = payload.extracted;
       const lines: LineItem[] = (ext.lineItems ?? []).map((li: Partial<LineItem>, idx: number) => {

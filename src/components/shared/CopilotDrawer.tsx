@@ -9,6 +9,7 @@ import type {
   RfqComparison,
 } from '../../types/procurement.ts';
 import { computeDashboardMetrics } from '../../lib/analytics.ts';
+import { parseApiResponse } from '../../lib/api.ts';
 
 interface CopilotPanelProps {
   messages: CopilotMessage[];
@@ -141,10 +142,7 @@ export function CopilotPanel({
           contextSummary: buildContextSummary(),
         }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || `Request failed (${response.status})`);
-      }
+      const data = await parseApiResponse<{ answer: string; citations?: CopilotMessage['citations']; timestamp?: string }>(response);
 
       const assistantMsg: CopilotMessage = {
         id: `msg-a-${Date.now()}`,

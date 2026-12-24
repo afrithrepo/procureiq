@@ -8,6 +8,7 @@ import type {
   ReconciliationRecord,
 } from '../../types/procurement.ts';
 import { downloadTextFile } from '../../lib/exporters.ts';
+import { parseApiResponse } from '../../lib/api.ts';
 
 interface CommunicationsViewProps {
   organizationName: string;
@@ -134,8 +135,7 @@ export function CommunicationsView({
           additionalNotes: additionalNotes.trim() || undefined,
         }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to generate communication draft.');
+      const data = await parseApiResponse<{ subject: string; body: string; createdAt?: string }>(response);
 
       setSubject(data.subject);
       setBody(data.body);

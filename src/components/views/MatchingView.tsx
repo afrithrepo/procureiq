@@ -16,6 +16,7 @@ import type {
 } from '../../types/procurement.ts';
 import { formatCurrency } from '../../lib/money.ts';
 import { exportReconciliationReport } from '../../lib/exporters.ts';
+import { parseApiResponse } from '../../lib/api.ts';
 import { DataSourceText, MatchStatusText } from '../shared/StatusText.tsx';
 
 interface MatchingViewProps {
@@ -119,10 +120,12 @@ export function MatchingView({
           },
         }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to generate AI explanation.');
-      }
+      const data = await parseApiResponse<{
+        summary: string;
+        rootCauses?: string[];
+        recommendedActions?: string[];
+        generatedAt?: string;
+      }>(response);
       onSaveAiExplanation(rec.id, {
         summary: data.summary,
         rootCauses: data.rootCauses ?? [],

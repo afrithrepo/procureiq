@@ -25,6 +25,7 @@ import type {
 import { evaluateRfqQuotations, normalizeWeights } from '../../lib/quotations.ts';
 import { addMoney, formatCurrency } from '../../lib/money.ts';
 import { exportSupplierEvaluationReport } from '../../lib/exporters.ts';
+import { parseApiResponse } from '../../lib/api.ts';
 
 interface QuotationsViewProps {
   rfqs: RfqComparison[];
@@ -137,8 +138,13 @@ export function QuotationsView({
           })),
         }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to generate AI evaluation.');
+      const data = await parseApiResponse<{
+        summary: string;
+        commercialDeviations?: string[];
+        negotiationPoints?: string[];
+        cautionNotes?: string[];
+        generatedAt?: string;
+      }>(response);
       onUpdateRfq({
         ...activeRfq,
         aiEvaluation: {
